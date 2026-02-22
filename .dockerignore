@@ -1,0 +1,26 @@
+# Entorno local
+.venv
+.env
+.env.*
+!.env.example
+
+# Git y editor
+.git
+.gitignore
+.idea
+*.md
+!README.md
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+*.egg-info
+.eggs
+
+# Datos y subidas (no empaquetar en imagen)
+app/data/
+
+# Tests (opcional: quitar si quieres ejecutar tests en build)
+# tests/

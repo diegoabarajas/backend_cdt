@@ -1,0 +1,46 @@
+# Stack del backend CDT: FastAPI + PostgreSQL.
+# Guía: https://github.com/tu-repo/guia_practica_docker_para_proyectos_de_desarrollo
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/python/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/cdt_biometria?connect_timeout=5
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - red
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cdt_biometria
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -q"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    networks:
+      - red
+
+volumes:
+  postgres_data:
+
+networks:
+  red:
+    driver: bridge

@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+alembic
+opencv-python-headless
+numpy
+Pillow
+filetype
+pytest
+httpx
